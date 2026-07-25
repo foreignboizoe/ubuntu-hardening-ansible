@@ -1,0 +1,12 @@
+---
+- import_playbook: playbooks/1_partitions_hardening_playbook.yml
+- import_playbook: playbooks/2_install_and_remove_packages_playbook.yml
+- import_playbook: playbooks/3_ssh_server_playbook.yml
+- import_playbook: playbooks/4_audit_playbook.yml
+- import_playbook: playbooks/5_disable_root_playbook.yml
+- import_playbook: playbooks/6_coredumps_playbook.yml
+- import_playbook: playbooks/7_cron_playbook.yml
+- import_playbook: playbooks/8_sudo_logs_playbook.yml
+- import_playbook: playbooks/9_password_policy_playbook.yml
+- import_playbook: playbooks/10_password_reuse_playbook.yml
+- import_playbook: playbooks/11_bootloader_hardening_playbook.yml
