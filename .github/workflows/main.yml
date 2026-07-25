@@ -1,0 +1,52 @@
+name: Continuous Security & Hardening Audit
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  lynis-audit-and-hardening:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies & Security Audit Tools
+        run: |
+          sudo apt update
+          sudo apt install -y ansible lynis ufw fail2ban
+
+      - name: Baseline Lynis Audit
+        run: |
+          echo "=== RUNNING BASELINE AUDIT ==="
+          sudo lynis audit system --quick --no-colors || true
+          BASELINE_SCORE=$(sudo grep "hardening_index" /var/log/lynis-report.dat | cut -d'=' -f2)
+          echo "Baseline Hardening Score: $BASELINE_SCORE"
+          echo "BASELINE_SCORE=$BASELINE_SCORE" >> $GITHUB_ENV
+
+      - name: Execute Custom Ansible Hardening Playbook
+        run: |
+          echo "=== APPLYING HARDENING PLAYBOOK ==="
+          sudo ansible-playbook hardening.yml
+
+      - name: Post-Hardening Lynis Audit & Fail on Regressions
+        run: |
+          echo "=== RUNNING POST-HARDENING AUDIT ==="
+          sudo lynis audit system --quick --no-colors || true
+          FINAL_SCORE=$(sudo grep "hardening_index" /var/log/lynis-report.dat | cut -d'=' -f2)
+          echo "Final Hardening Score: $FINAL_SCORE"
+          
+          # Fail build if score drops below 65
+          if [ "$FINAL_SCORE" -lt 65 ]; then
+            echo "ERROR: Hardening index $FINAL_SCORE is below acceptable threshold (65)!"
+            exit 1
+          fi
+
+      - name: Upload Lynis Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lynis-report
+          path: /var/log/lynis-report.dat
