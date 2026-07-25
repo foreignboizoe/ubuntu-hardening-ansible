@@ -119,3 +119,28 @@ This project is licensed under the MIT License. See the LICENSE file for more de
 ## Acknowledgements
 
 Special thanks to the Center for Internet Security for their comprehensive benchmark guidelines.
+# Automated Linux Infrastructure Hardening & CI Compliance Pipeline
+
+An end-to-end DevSecOps project implementing automated **CIS (Center for Internet Security)** benchmark controls on Ubuntu 22.04 LTS using **Ansible** and continuously verified via **Lynis** in **GitHub Actions**.
+
+---
+
+## 📊 Security Metrics & Impact
+
+| Stage | Lynis Hardening Index | Status |
+|---|:---:|---|
+| **Stock Ubuntu 22.04 LTS** | `64` | Baseline |
+| **Manual CIS Controls Applied** | `67` | Verified |
+| **Ansible Automation (`hardening.yml`)** | `68` | Fully Automated |
+
+---
+
+## 🏗️ Architecture & Pipeline Flow
+
+```text
+[ Git Push / PR ] ──> [ GitHub Actions Runner ]
+                              │
+                              ├── 1. Run Baseline Lynis Audit
+                              ├── 2. Execute `ansible-playbook hardening.yml`
+                              ├── 3. Re-scan System & Enforce Threshold (≥65)
+                              └── 4. Upload Audit Log Artifacts
