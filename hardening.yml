@@ -1,5 +1,3 @@
----
-# Partition hardening skipped for GitHub Actions runner compatibility
 - import_playbook: playbooks/2_install_and_remove_packages_playbook.yml
 - import_playbook: playbooks/3_ssh_server_playbook.yml
 - import_playbook: playbooks/4_audit_playbook.yml
