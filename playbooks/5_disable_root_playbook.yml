@@ -1,18 +1,9 @@
 ---
-- name: Configure root password and disable root login
+- name: Disable Root Account
   hosts: all
-  become: yes
   tasks:
-    - name: Set root password
-      user:
+    - name: Lock the root password to disable root login
+      ansible.builtin.user:
         name: root
-        password: "{{ root_password | password_hash('sha512') }}"
-
-    - name: Disable root login
-      user:
-        name: root
+        password_lock: true
         shell: /usr/sbin/nologin
-
-    - name: Lock root account
-      command: passwd -l root
-      ignore_errors: yes
