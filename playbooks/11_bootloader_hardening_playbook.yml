@@ -1,5 +1,4 @@
 ---
----
 - name: Hardening Bootloader Settings
   hosts: all
   tasks:
