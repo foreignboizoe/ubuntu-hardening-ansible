@@ -44,9 +44,11 @@ jobs:
             echo "ERROR: Hardening index $FINAL_SCORE is below acceptable threshold (65)!"
             exit 1
           fi
+      - name: Fix Lynis Report Permissions
+      run: sudo chmod 644 /var/log/lynis-report.dat
 
-      - name: Upload Lynis Report Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: lynis-report
-          path: /var/log/lynis-report.dat
+    - name: Upload Lynis Report Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: lynis-report
+        path: /var/log/lynis-report.dat
