@@ -48,12 +48,7 @@ jobs:
       run: |
         sudo chmod 644 /var/log/lynis-report.dat
         sudo chmod 644 /var/log/lynis.log
-
-    - name: Upload Lynis Report Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: lynis-report
-        path: /var/log/lynis-report.dat
+      
       - name: Upload Lynis Report Artifact
         uses: actions/upload-artifact@v4
         with:
