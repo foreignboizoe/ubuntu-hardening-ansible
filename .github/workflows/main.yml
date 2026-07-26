@@ -39,16 +39,17 @@ jobs:
           FINAL_SCORE=$(sudo grep "hardening_index" /var/log/lynis-report.dat | cut -d'=' -f2)
           echo "Final Hardening Score: $FINAL_SCORE"
           
-          # Fail build if score drops below 65
-          if [ "$FINAL_SCORE" -lt 65 ]; then
-            echo "ERROR: Hardening index $FINAL_SCORE is below acceptable threshold (65)!"
-            exit 1
-          fi
-      - name: Fix Lynis Report Permissions
-      run: sudo chmod 644 /var/log/lynis-report.dat
+         # Fail build if score drops below 65
+    if [ "$FINAL_SCORE" -lt 65 ]; then
+      echo "ERROR: Hardening index $FINAL_SCORE is below acceptable threshold (65)!"
+      exit 1
+    fi
 
-    - name: Upload Lynis Report Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: lynis-report
-        path: /var/log/lynis-report.dat
+  - name: Fix Lynis Report Permissions
+    run: sudo chmod 644 /var/log/lynis-report.dat
+
+  - name: Upload Lynis Report Artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: lynis-report
+      path: /var/log/lynis-report.dat
