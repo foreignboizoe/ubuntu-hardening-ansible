@@ -28,7 +28,7 @@
           loop: "{{ partitions }}"
           loop_control:
             loop_var: item
-
+failed_when: false
         - name: Ensure {{ item.mount_point }} has nodev,nosuid,noexec options in /etc/fstab
           lineinfile:
             path: /etc/fstab
