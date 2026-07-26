@@ -17,7 +17,7 @@
           command: "findmnt -n -o SOURCE -T {{ item.mount_point }}"
           register: partition_source
           failed_when: partition_source.rc != 0
-          loop: "{{ partitions }}"
+          loop: "{{ partitions }}"ignore_errors: yes
           loop_control:
             loop_var: item
 
