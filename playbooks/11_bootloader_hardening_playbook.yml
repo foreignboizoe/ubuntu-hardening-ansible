@@ -1,4 +1,5 @@
 ---
+---
 - name: Hardening Bootloader Settings
   hosts: all
   tasks:
@@ -13,4 +14,4 @@
     - name: Set GRUB password if defined
       ansible.builtin.debug:
         msg: "Skipping GRUB password setting because grub_password variable is not set for CI runner."
-      when: grub_password is not defined
+      when: grub_password is defined
